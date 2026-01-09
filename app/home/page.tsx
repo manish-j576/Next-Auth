@@ -26,8 +26,7 @@ export default async function Home() {
       </div>
       <div>
         <Image src={session?.user?.image as string} alt="user image" width={100} height={100} />
-
-      </div>
+      </div> 
       <form action={doLogout}>
         <button className="bg-blue-200 p-2 border-0 rounded hover:bg-blue-400" type="submit">
             logout
