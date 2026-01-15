@@ -12,7 +12,7 @@ export default async function Home() {
     if (!session?.user) redirect("/")
   return (
     <div className="flex flex-col min-h-screen items-center justify-center">
-      <div>
+      { session?.user?.name || session?.user?.image ? (<><div>
         i am a client component
         <br />
         {/* <ClientComponentWrapper></ClientComponentWrapper> */}
@@ -25,7 +25,6 @@ export default async function Home() {
           src={
             session?.user?.image as
               | string
-              | "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWPX7xBBjBAoWdlQ6aed-fP7fcmVU0-Dt25w&s"
           }
           alt="user image"
           width={100}
@@ -40,6 +39,7 @@ export default async function Home() {
           logout
         </button>
       </form>
-    </div>
+    </>) : (<h1>{session?.user?.name}</h1>)}
+</div>
   );
 }

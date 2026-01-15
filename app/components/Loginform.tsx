@@ -19,7 +19,7 @@ export default function Loginform() {
 
           if(response?.error){
             console.log("control reach here 2");
-                console.log(response.error);
+                setError(response.error)
           }else{
             console.log("control reach here 1")
             router.push("/home")

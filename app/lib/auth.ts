@@ -18,46 +18,38 @@ export const {
         password: { label: "Password", type: "password" },
       },
       async authorize(credentials) {
-        // 1️⃣ Missing credentials
-        
-        console.log("Step 6: Request reached here");
-        if (!credentials?.email || !credentials?.password) {
-          console.log("Step 7: Retuned null as either of the value is blank");
-          return null 
-        }
-        try{
-          console.log("Step 8: Get user function called");
-          // 2️⃣ User not found
-          const user = await getUser(credentials?.email as string);
-          console.log("Step 9: User is returend here but still to know what does it returned");
-          
-          if (!user) {
-          console.log("Step 10: User not found to returned undefined");
-          throw new Error("User not found")
-        }
-        console.log("4")
-        // 3️⃣ Incorrect password
-        const isPasswordValid = credentials?.password === user?.password;
-        
-        console.log("5")
-        
-        if (!isPasswordValid) {
-          throw new Error("Incorrect password")
-        }
-        
-        console.log("6")
-        // ✅ SUCCESS
-        return {
-          id: String(user.id),
-          email: user.email,
-          name: user.name,
-        };
 
-      }catch(error){
-        throw new Error("Invalid Username and Password")
-      }
+        // If the any of the value passed is void
+        if (!credentials?.email || !credentials?.password) {
+          return null;
+        }
+
+
+        try {
+
+          // Get the user from the DB
+          const user = getUser(credentials?.email as string);
+
+
+          // Check for the password
+          const isPasswordValid = credentials?.password === user?.password;
+          if (!isPasswordValid) {
+            return null;
+          }
+          // SUCCESS
+          console.log("Reached here and returning a user object");
+          return {
+            id: String(user.id),
+            email: user.email,
+            name: user.name,
+          };
+        } catch (error) {
+          console.log("Error occured at Nextauth");
+          return null
+        }
       },
     }),
+
     Google({
       authorization: {
         params: {

@@ -1,7 +1,10 @@
 
 "use server";
+import { error } from "console";
 import { signOut } from "../lib/auth";
-import { signIn } from "../lib/auth";
+import { getUser } from "../lib/users";
+import { signIn } from "@/app/lib/auth";
+import { AuthError } from "next-auth";
 export async function doSocialLogin(formdata : any) {
     console.log("login");
     const action = formdata.get("action");
@@ -13,27 +16,36 @@ export async function doLogout() {
     await signOut({redirectTo: "/"});
     console.log("logout");
 }
-export async function doLogin(formdata : any) {
-    try{
-          console.log("Step 4: Request reach login server action with form data below");
-          console.log(formdata)
-          
-          console.log("Step 5: Signin Request send to the nextAuth");
-        const response = await signIn("credentials" , {
-            email: formdata.get("email"),
-            password: formdata.get("password"),
-            redirect : false,
-            
-        });
 
-        console.log("this is resposne from login server action")
-        console.log(response)
-        if(response.error){
-            console.log(response.error)
-            return {error : response.error}
-        }
-        return response;
-    }catch(error){
-        console.log(error)
+
+export async function doLogin(formData: FormData) {
+  try {
+    if (formData.get("email")=="" || formData.get("password") == undefined){
+        return {error : "Enter a value"}
     }
+      // we check the user first in the server action before making a nextAuth  signIn request
+      const user = await getUser(formData?.get("email") as string);
+              if (!user) {
+              return {error : "User not found"}
+              }
+    
+
+              //make the signin request here to nextAuth 
+    await signIn("credentials", {
+      email: formData.get("email"),
+      password: formData.get("password"),
+      redirect: false,
+    });
+
+    // return success if the login succeed to the FE 
+    return { success: true };
+  } catch (err) {
+
+    // if any error is returned from the next auth file
+    if (err instanceof AuthError) {
+      return { error: "Invalid email or password" };
+    }
+
+    return { error: "Something went wrong. Please try again." };
+  }
 }
