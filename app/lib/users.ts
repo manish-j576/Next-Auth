@@ -17,5 +17,7 @@ const users = [
 
 export const getUser = ((email : string) => {
   console.log("email is " + email);
-  return users.find((user) => user.email === email);
+  const foundUser = users.find((user) => user.email === email);
+  console.log(foundUser)
+  return foundUser
 });

@@ -19,30 +19,43 @@ export const {
       },
       async authorize(credentials) {
         // 1️⃣ Missing credentials
+        
+        console.log("Step 6: Request reached here");
         if (!credentials?.email || !credentials?.password) {
-          throw new Error("MISSING_CREDENTIALS");
+          console.log("Step 7: Retuned null as either of the value is blank");
+          return null 
         }
-
-        // 2️⃣ User not found
-        const user = await getUser(credentials?.email as string);
-
-        if (!user) {
-          throw new Error("USER_NOT_FOUND");
+        try{
+          console.log("Step 8: Get user function called");
+          // 2️⃣ User not found
+          const user = await getUser(credentials?.email as string);
+          console.log("Step 9: User is returend here but still to know what does it returned");
+          
+          if (!user) {
+          console.log("Step 10: User not found to returned undefined");
+          throw new Error("User not found")
         }
-
+        console.log("4")
         // 3️⃣ Incorrect password
         const isPasswordValid = credentials?.password === user?.password;
-
+        
+        console.log("5")
+        
         if (!isPasswordValid) {
-          throw new Error("INVALID_PASSWORD");
+          throw new Error("Incorrect password")
         }
-
+        
+        console.log("6")
         // ✅ SUCCESS
         return {
-          id: user.id,
+          id: String(user.id),
           email: user.email,
           name: user.name,
         };
+
+      }catch(error){
+        throw new Error("Invalid Username and Password")
+      }
       },
     }),
     Google({
