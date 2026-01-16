@@ -1,6 +1,5 @@
 
 "use server";
-import { error } from "console";
 import { signOut } from "../lib/auth";
 import { getUser } from "../lib/users";
 import { signIn } from "@/app/lib/auth";
